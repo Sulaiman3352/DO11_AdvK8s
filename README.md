@@ -9,7 +9,7 @@
 
 ## The setup
 
-The previous project, [DO10 Basic K8s](../../../DO10_BasicK8s.ID_1220169-1/src/STORY.md),
+The previous project, ,
 had taken the seven-service booking app off Docker Swarm and onto a
 single-node minikube. That was the right next step, but it papered over
 everything that Kubernetes is actually responsible for in production:
@@ -338,7 +338,7 @@ running (`img/026.png`).
      (Prometheus Operator + Alertmanager + Grafana)
 ```
 
-Everything lives in [`src/01/`](./01/):
+Everything lives in [`01/`](./01/):
 
 - `Vagrantfile` — the three-VM topology + nicpromisc2 flag
 - `scripts/installK3s.sh` / `join.sh` / `xtoken.sh` — cluster bootstrap
