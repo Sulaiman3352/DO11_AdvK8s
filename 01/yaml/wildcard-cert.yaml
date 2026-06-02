@@ -1,0 +1,14 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: wildcard-tessiefr-lab
+  namespace: default
+spec:
+  secretName: wildcard-tessiefr-lab-tls
+  issuerRef:
+    name: selfsigned-issuer
+    kind: ClusterIssuer
+  commonName: "*.tessiefr.lab"
+  dnsNames:
+  - "*.tessiefr.lab"
+  - "tessiefr.lab"

@@ -1,0 +1,40 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure("2") do |config|
+  #config.vm.box = "ubuntu/jammy64"
+  #config.vm.box = "cloud-image/ubuntu-24.04"
+  config.vm.box = "bento/ubuntu-24.04"
+  config.vm.synced_folder "./scripts", "/home/vagrant/scripts", create: true
+  config.vm.synced_folder "../services", "/home/vagrant/services", create: true
+  config.vm.synced_folder "./yaml", "/home/vagrant/yaml", create: true
+
+  # Common Provider Configuration
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = "3584"
+    vb.cpus = "2"
+    vb.customize ["modifyvm", :id, "--nicpromisc2", "allow-all"] # reach the MetalLB IP from local
+  end
+
+  # Node Master
+  config.vm.define "master01" do |manager|
+    manager.vm.hostname = "master01"
+    manager.vm.network "private_network", ip: "192.168.56.10"
+    manager.vm.provision "shell", path: "./scripts/installK3s.sh"
+    manager.vm.provision "shell", path: "./scripts/xtoken.sh"
+  end
+
+  # Worker 01
+  config.vm.define "worker01" do |worker|
+    worker.vm.hostname = "worker01"
+    worker.vm.network "private_network", ip: "192.168.56.11"
+    worker.vm.provision "shell", path: "./scripts/join.sh", env: {"NODE_IP" => "192.168.56.11"}
+  end
+
+  # Worker 02
+  config.vm.define "worker02" do |worker|
+    worker.vm.hostname = "worker02"
+    worker.vm.network "private_network", ip: "192.168.56.12"
+    worker.vm.provision "shell", path: "./scripts/join.sh", env: {"NODE_IP" => "192.168.56.12"}
+  end
+end

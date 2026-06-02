@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gateway-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx                          # ← Nginx Ingress Controller
+  tls:
+  - hosts:
+    - "*.tessiefr.lab"
+    - "tessiefr.lab"
+    secretName: wildcard-tessiefr-lab-tls          # ← the certificate from cert-manager
+  rules:
+  - host: gateway.tessiefr.lab
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: gateway-service                  # ← internal Service to forward to
+            port:
+              number: 8087
